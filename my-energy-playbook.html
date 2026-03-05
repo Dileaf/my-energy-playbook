@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <title>我的能量说明书</title>
+
+  <!-- 作者与版权：赵希嘉 -->
+  <meta name="author" content="赵希嘉" />
+  <meta name="copyright" content="© 2026 赵希嘉. All rights reserved." />
+
+  <style>
+    :root{
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --brand:#7c7cff;
+      --brand2:#7bd0c7;
+      --card: rgba(255,255,255,0.86);
+      --border: rgba(31,41,55,0.10);
+      --shadow: 0 12px 35px rgba(31,41,55,0.10);
+      --shadowHover: 0 18px 45px rgba(31,41,55,0.14);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(124,124,255,0.20), transparent 60%),
+        radial-gradient(1000px 700px at 80% 20%, rgba(123,208,199,0.18), transparent 60%),
+        linear-gradient(135deg, #f7f7ff 0%, #f3fbff 55%, #ffffff 100%);
+      -webkit-text-size-adjust: 100%;
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 14px 40px;
+    }
+
+    header{
+      text-align:center;
+      padding: 10px 6px 18px;
+    }
+    h1{
+      margin:0;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+    .sub{
+      margin: 10px auto 0;
+      max-width: 760px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .title2{
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+    .p{
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .inputRow{
+      margin-top: 12px;
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input{
+      flex: 1 1 240px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      outline: none;
+      font-size: 16px;
+      background: rgba(255,255,255,0.95);
+    }
+    input:focus{
+      border-color: rgba(124,124,255,0.45);
+      box-shadow: 0 0 0 4px rgba(124,124,255,0.16);
+    }
+
+    .btn{
+      border: none;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn2{
+      border: 1px solid var(--border);
+      cursor:pointer;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--ink);
+      background: rgba(255,255,255,0.75);
+    }
+    .btn2:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    .miniCards{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 760px){
+      .miniCards{ grid-template-columns: repeat(3, 1fr); }
+      h1{ font-size: 40px; }
+    }
+    .mini{
+      padding: 12px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.65);
+    }
+    .mini b{ font-size: 13px; }
+    .mini div{ margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Quiz top */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hello{
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .prog{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .bar{
+      width: 160px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(31,41,55,0.12);
+      overflow:hidden;
+    }
+    .bar > div{
+      height: 8px;
+      width: 8%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+      transition: width .25s ease;
+    }
+
+    .qcard{
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+    }
+    .qtitle{
+      margin:0;
+      font-size: 18px;
+      font-weight: 1000;
+    }
+    .qtip{
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Choices: 1:1 squares, image contain, leftover is background */
+    .grid2{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px){
+      .grid2{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .choice{
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      overflow:hidden;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(31,41,55,0.06);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .choice:hover{
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: var(--shadowHover);
+      border-color: rgba(124,124,255,0.35);
+    }
+    .choice:active{
+      transform: translateY(-1px) scale(1.005);
+    }
+    .choice.selected{
+      outline: 3px solid rgba(124,124,255,0.45);
+      box-shadow: 0 18px 45px rgba(124,124,255,0.16);
+    }
+    .choiceHead{
+      padding: 10px 12px 8px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .tag{
+      font-size: 13px;
+      font-weight: 1000;
+      color: var(--ink);
+    }
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70%;
+    }
+
+    /* iOS兼容的1:1：不用 aspect-ratio，改 padding-top 技巧 */
+    .square{
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(124,124,255,0.10), rgba(123,208,199,0.10));
+    }
+    .square::before{
+      content:"";
+      display:block;
+      padding-top: 100%; /* 1:1 */
+    }
+    .square img{
+      position:absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* 完整显示 */
+      display:block;
+    }
+
+    .desc{
+      padding: 10px 12px 14px;
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.55;
+      min-height: 44px;
+    }
+
+    .bottom{
+      margin-top: 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tipTiny{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Result */
+    .resultTop{
+      margin: 2px 0 8px;
+      font-size: 22px;
+      font-weight: 1000;
+    }
+    .typeBox{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (min-width: 760px){
+      .typeBox{ grid-template-columns: 300px 1fr; }
+    }
+    .panel{
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+    }
+    .smallLabel{ font-size: 12px; color: var(--muted); }
+    .type{
+      margin-top: 8px;
+      font-size: 40px;
+      font-weight: 1100;
+      letter-spacing: 6px;
+    }
+    .note{
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .list{
+      margin-top: 10px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .line{
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.65);
+    }
+    .lineTop{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .lineTop b{ font-size: 14px; }
+    .score{ font-size: 12px; color: var(--muted); }
+    .lineMid{ margin-top: 6px; font-size: 13px; color:#374151; line-height: 1.55; }
+    .lineBot{ margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    .adviceTitle{
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: 1000;
+      color: var(--ink);
+    }
+    .adviceBlock{
+      margin-top: 8px;
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.75;
+    }
+    .pillRow{
+      margin-top: 10px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill{
+      font-size: 12px;
+      color: #334155;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(124,124,255,0.10);
+      border: 1px solid rgba(124,124,255,0.18);
+    }
+
+    ul{
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color:#374151;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    footer{
+      text-align:center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(107,114,128,0.95);
+    }
+
+    /* Print: 打印时只保留结果区 */
+    @media print {
+      body{ background:#fff !important; }
+      header, footer, #viewStart, #viewQuiz, #resultActions, #printHint{ display:none !important; }
+      #viewResult{ display:block !important; }
+      .card{ box-shadow:none !important; border:none !important; background:#fff !important; }
+    }
+
+    .hidden{ display:none !important; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h1>我的能量说明书</h1>
+      <div class="sub">12道“看图选择题”，帮你找到更适合自己的学习方式、社交节奏与恢复能量的方法。</div>
+      <div class="sub">提醒：这是兴趣自测，不是心理诊断。结果只是帮助你更了解自己。</div>
+    </header>
+
+    <section class="card" id="app">
+
+      <!-- Start -->
+      <div id="viewStart">
+        <div class="title2">先告诉我，你想用什么昵称？</div>
+        <p class="p">比如：小北 / 阿岚 / Cissie / 同学。你也可以随时再测一次。</p>
+
+        <div class="inputRow">
+          <input id="nicknameInput" maxlength="12" placeholder="请输入昵称（建议 2~8 个字）" />
+          <button class="btn" id="startBtn">开始探索</button>
+        </div>
+
+        <p class="p" style="margin-top:10px;">
+          如果你最近压力很大，也可以和信任的人聊聊：朋友 / 家长 / 老师 / 学校心理老师。
+        </p>
+
+        <div class="miniCards">
+          <div class="mini">
+            <b>你会看到什么？</b>
+            <div>每题两张图，选更像你的那张。</div>
+          </div>
+          <div class="mini">
+            <b>怎么翻页？</b>
+            <div>点图自动下一题；也能点“上一题”。</div>
+          </div>
+          <div class="mini">
+            <b>结果怎么呈现？</b>
+            <div>四字母倾向 + 四维度解释 + 贴合你的建议。</div>
+          </div>
+        </div>
+
+        <div class="p" style="margin-top:12px;color:#9ca3af;">作者/版权所有：赵希嘉</div>
+      </div>
+
+      <!-- Quiz -->
+      <div id="viewQuiz" class="hidden">
+        <div class="topbar">
+          <div class="hello"><span id="helloName">你好</span> 👋</div>
+          <div class="prog">
+            <span>第 <span id="qIndex">1</span> / 12 题</span>
+            <div class="bar"><div id="progressBar"></div></div>
+          </div>
+        </div>
+
+        <div class="qcard">
+          <p class="qtitle" id="questionTitle">题目标题</p>
+          <p class="qtip" id="questionTip">题目提示</p>
+        </div>
+
+        <div class="grid2">
+          <div class="choice" id="choiceA" role="button" aria-label="选择A">
+            <div class="choiceHead">
+              <div class="tag">A</div>
+              <div class="hint" id="labelA"></div>
+            </div>
+            <div class="square">
+              <img id="imgA" alt="选项A图片" />
+            </div>
+            <div class="desc" id="descA"></div>
+          </div>
+
+          <div class="choice" id="choiceB" role="button" aria-label="选择B">
+            <div class="choiceHead">
+              <div class="tag">B</div>
+              <div class="hint" id="labelB"></div>
+            </div>
+            <div class="square">
+              <img id="imgB" alt="选项B图片" />
+            </div>
+            <div class="desc" id="descB"></div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <button class="btn2" id="prevBtn" disabled>上一题</button>
+          <div class="tipTiny">提示：点图自动下一题（轻微悬停/按压反馈🙂）</div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="viewResult" class="hidden">
+        <div class="resultTop"><span id="resultHello">你好</span>，这是你的能量说明书</div>
+
+        <div id="printHint" class="p" style="margin-top:4px;">
+          点击“打印结果”可调用浏览器打印；如果 iPhone 不弹窗，可用“分享 → 打印/存PDF”。
+        </div>
+
+        <div class="typeBox">
+          <div class="panel">
+            <div class="smallLabel">你的倾向类型</div>
+            <div class="type" id="mbtiType">XXXX</div>
+            <div class="note" id="typeLabel">类型标签</div>
+            <div class="note">作者/版权所有：赵希嘉</div>
+          </div>
+
+          <div class="panel">
+            <div style="font-weight:1000;">四维度倾向（A + B 同时解释）</div>
+            <div class="list" id="dimensionList"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px;">
+          <div class="adviceTitle">专属解读与建议</div>
+          <div class="adviceBlock" id="typeAdvice"></div>
+          <div class="pillRow" id="keywords"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px;">
+          <div class="adviceTitle">给你的 3 条小建议</div>
+          <ul id="tipsList"></ul>
+          <div class="p" style="margin-top:10px;">
+            如果你在一段时间里持续很累或很焦虑，别硬扛——向信任的人求助是一种很有力量的选择。
+          </div>
+        </div>
+
+        <div id="resultActions" class="bottom" style="margin-top:14px;">
+          <button class="btn" id="printBtn">打印结果</button>
+          <button class="btn2" id="restartBtn">再测一次</button>
+          <button class="btn2" id="backHomeBtn">回到首页</button>
+        </div>
+
+        <div class="p" style="margin-top:10px;color:#9ca3af;">© 2026 赵希嘉. All rights reserved.</div>
+      </div>
+
+    </section>
+
+    <footer>© 2026 赵希嘉. All rights reserved.</footer>
+  </div>
+
+  <script>
+    (function(){
+      // ====== 题库：12题（24张图） ======
+      var questions = [
+        { id:1, dimension:"EI", title:"放学后你更想怎么“回血”？", tip:"放学后你有点累了，你更想选哪种方式让自己舒服一点？",
+          labelA:"更热闹", labelB:"更安静",
+          descA:"和朋友一起互动、聊聊天，轻松热闹一点。", descB:"一个人安静待着，阅读/画画/发呆，慢慢放松。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/W1AvUf7b.png", imgB:"https://s3.bmp.ovh/2026/03/04/PIYKJPzS.png",
+          scoreA:"E", scoreB:"I"
+        },
+        { id:2, dimension:"EI", title:"周末你更理想的状态像哪张图？", tip:"不用选“更好”的，选“更像你”的。",
+          labelA:"一起玩", labelB:"自己待",
+          descA:"小组活动、一起玩/聊，热闹但舒服。", descB:"自己的小空间，听歌/写点东西，安静放松。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/GzynZXko.png", imgB:"https://s3.bmp.ovh/2026/03/04/CLyz3MxM.png",
+          scoreA:"E", scoreB:"I"
+        },
+        { id:3, dimension:"EI", title:"到新环境里，你更常先怎么做？", tip:"比如新班级/新社团/新活动。",
+          labelA:"先主动", labelB:"先观察",
+          descA:"主动打招呼，快速融入。", descB:"先观察一下，熟一点再加入。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/GhtM4CCJ.png", imgB:"https://s3.bmp.ovh/2026/03/04/jSBQMH9T.png",
+          scoreA:"E", scoreB:"I"
+        },
+        { id:4, dimension:"SN", title:"你更容易被哪种画面吸引？", tip:"刷到一张图，你第一眼更容易喜欢哪种？",
+          labelA:"更具体", labelB:"更梦感",
+          descA:"现实细节清楚、质感真实、物件明确。", descB:"抽象符号、梦感氛围、让人联想到很多可能。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/UHmYxiz7.png", imgB:"https://s3.bmp.ovh/2026/03/04/YbhzfQhF.jpg",
+          scoreA:"S", scoreB:"N"
+        },
+        { id:5, dimension:"SN", title:"当你想未来时，你更像哪种思路？", tip:"比如“以后想成为什么样的人”。",
+          labelA:"更可执行", labelB:"更有愿景",
+          descA:"目标具体、步骤清晰、任务可执行。", descB:"愿景很多、可能性打开、灵感涌现。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/2U4Xkbdw.png", imgB:"https://s3.bmp.ovh/2026/03/04/S3RyCtoG.png",
+          scoreA:"S", scoreB:"N"
+        },
+        { id:6, dimension:"SN", title:"遇到难题时，你更常先怎么做？", tip:"学习/生活都算。",
+          labelA:"先拆步骤", labelB:"先想方向",
+          descA:"拆成小步骤，先把能做的做起来。", descB:"先想整体方向和多条路线，脑内连线很多。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/yUk0tY3V.png", imgB:"https://s3.bmp.ovh/2026/03/04/O2E4hOxm.png",
+          scoreA:"S", scoreB:"N"
+        },
+        { id:7, dimension:"TF", title:"朋友不开心时，你更常先做什么？", tip:"没有对错，只有习惯。",
+          labelA:"先理清", labelB:"先安抚",
+          descA:"先把事情理清楚，找原因/对策。", descB:"先安抚情绪，让对方感觉被理解。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/FVjKM8b2.png", imgB:"https://s3.bmp.ovh/2026/03/04/9ngeyiTu.png",
+          scoreA:"T", scoreB:"F"
+        },
+        { id:8, dimension:"TF", title:"做重要选择时，你更依赖什么？", tip:"比如选课/竞赛/社团。",
+          labelA:"更分析", labelB:"更在意感受",
+          descA:"利弊分析、对比清晰、规则明确。", descB:"感受是否舒服、是否符合内心与关系。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/A1Ka8hzP.png", imgB:"https://s3.bmp.ovh/2026/03/04/i0Pkj9DN.png",
+          scoreA:"T", scoreB:"F"
+        },
+        { id:9, dimension:"TF", title:"压力上来时，你更像哪种状态？", tip:"选更接近你“第一反应”的。",
+          labelA:"解决模式", labelB:"需要支持",
+          descA:"进入解决模式，冷静专注，想办法。", descB:"更需要表达/被支持，情绪更敏感。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/hnTUDRop.png", imgB:"https://s3.bmp.ovh/2026/03/04/iSVo9DEB.png",
+          scoreA:"T", scoreB:"F"
+        },
+        { id:10, dimension:"JP", title:"出行/活动前，你更喜欢哪种准备？", tip:"同样都可以很棒。",
+          labelA:"更有计划", labelB:"更随性",
+          descA:"清单、路线、提前安排好更安心。", descB:"随走随看，留空间给惊喜更开心。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/4ozgTNAO.jpg", imgB:"https://s3.bmp.ovh/2026/03/04/KbI7ecKn.jpg",
+          scoreA:"J", scoreB:"P"
+        },
+        { id:11, dimension:"JP", title:"你的学习桌更像哪一种？", tip:"选更像的，不用完美。",
+          labelA:"更整齐", labelB:"更灵感",
+          descA:"整齐、有计划、按部就班。", descB:"略乱但灵感多，边做边调整。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/mOrqqnSs.png", imgB:"https://s3.bmp.ovh/2026/03/04/6Mi9wRvc.png",
+          scoreA:"J", scoreB:"P"
+        },
+        { id:12, dimension:"JP", title:"你更舒服的完成节奏是哪一种？", tip:"做作业/项目/作品都算。",
+          labelA:"一步步推进", labelB:"边做边变",
+          descA:"一步一步推进，完成就打勾，更有掌控感。", descB:"边做边探索，灵感来了就加点新东西。",
+          imgA:"https://s3.bmp.ovh/2026/03/04/I3qn6E4f.png", imgB:"https://s3.bmp.ovh/2026/03/04/0BW9rgep.png",
+          scoreA:"J", scoreB:"P"
+        }
+      ];
+
+      // ====== 16型人格建议库（更“因人而异”） ======
+      // 说明：这里不做“诊断”，只做温柔的学习/压力建议。
+      var personalityAdvice = {
+        "INTJ": { label:"战略思考型", keywords:["长线规划","高标准","独立深潜"],
+          desc:"你习惯先搭结构、再推进细节。你想把事情做得更好，不太喜欢无意义的重复。",
+          study:"更适合：目标清晰的项目式学习（先做框架→再补细节）、深度阅读、自己做知识卡片。",
+          stress:"压力大时容易“越想越紧”。可以试试：先停3分钟做呼吸/伸展，再把任务缩小成一个可完成的小步。"
+        },
+        "INTP": { label:"探索思考型", keywords:["好奇心","原理控","自由探索"],
+          desc:"你喜欢理解“为什么”，会被有趣的问题点燃。你不爱被催，但一旦进入状态会很专注。",
+          study:"更适合：主题探索/跨学科联想，把知识做成“问题清单”，用实验/例子验证。",
+          stress:"压力大时可能会“脑内循环”。把想法写成三列：担心什么/能做什么/先做哪一步，会明显降噪。"
+        },
+        "ENTJ": { label:"推动者", keywords:["行动力","目标导向","组织力"],
+          desc:"你擅长推进事情、做决策，也很在意效率与成果。你会把时间当资源来管理。",
+          study:"更适合：阶段目标+复盘（每周一次），用表格或看板跟进任务；和同伴一起冲刺也很有效。",
+          stress:"压力大时容易变得“更强硬”。给自己设置强制休息点（比如50分钟学习+10分钟走动）。"
+        },
+        "ENTP": { label:"点子发动机", keywords:["创意","辩论脑","快速迭代"],
+          desc:"你点子多、反应快，喜欢新鲜挑战。你擅长从不同角度看问题，容易找到新路子。",
+          study:"更适合：讨论式学习、头脑风暴+快速草稿（先做60%版本，再迭代到90%）。",
+          stress:"压力大时可能“想做很多但卡住”。把今天只设一个主目标，其余写进“以后再说”清单。"
+        },
+        "INFJ": { label:"温柔洞察型", keywords:["共情","意义感","深度"],
+          desc:"你对人和情绪很敏感，常常想得更深、更远。你在意“这件事对我意味着什么”。",
+          study:"更适合：有主题与意义的学习（写总结/做讲解），把知识和真实案例连接起来。",
+          stress:"压力大时容易把别人的情绪也背上。练习一句边界：‘我在乎你，但我也需要照顾自己。’"
+        },
+        "INFP": { label:"理想与创作型", keywords:["想象力","价值感","温柔"],
+          desc:"你内心世界很丰富，创作力强，也很在意是否符合自己的价值与感受。",
+          study:"更适合：用作品学（写作/绘画/做笔记美化），把任务变成你愿意靠近的形式。",
+          stress:"压力大时容易自责。对自己说一句：‘我不是不行，我只是需要一点时间与空间。’"
+        },
+        "ENFJ": { label:"温暖带队型", keywords:["鼓舞别人","组织氛围","责任感"],
+          desc:"你擅长照顾团队气氛，也很会鼓励别人。你希望大家都能好。",
+          study:"更适合：小组学习/互相讲题；你讲出来会学得更牢。",
+          stress:"压力大时容易把自己放最后。给自己排一个“独处补电时间”，像排作业一样认真。"
+        },
+        "ENFP": { label:"灵感活力型", keywords:["热情","可能性","连接感"],
+          desc:"你充满好奇，容易被新鲜事点亮。你擅长把人和想法连接起来。",
+          study:"更适合：多样化学习（短时段轮换），用“番茄钟+奖励”保持新鲜感。",
+          stress:"压力大时容易混乱。用‘三件小事清单’稳定自己：现在做什么、下一步做什么、今天到此为止。"
+        },
+        "ISTJ": { label:"稳稳执行型", keywords:["可靠","规则感","耐力"],
+          desc:"你踏实、守信用，喜欢清晰规则和确定节奏。你做事稳，不爱花哨。",
+          study:"更适合：按计划推进、清单打勾；把知识分成模块逐个攻克。",
+          stress:"压力大时容易硬撑。提醒自己：休息不是偷懒，是为了更长久地稳定输出。"
+        },
+        "ISFJ": { label:"温柔守护型", keywords:["细心","体贴","稳定"],
+          desc:"你细腻、愿意照顾别人，也很重视安全感与稳定关系。",
+          study:"更适合：固定环境与节奏、复习巩固型学习；你重复几遍会特别扎实。",
+          stress:"压力大时容易过度担心别人。练习把注意力拉回自己：‘我现在最需要的是什么？’"
+        },
+        "ESTJ": { label:"组织管理型", keywords:["规划","执行","掌控感"],
+          desc:"你擅长安排资源、推动落实。你喜欢把事情理顺，然后一步步完成。",
+          study:"更适合：制定时间表+检查点；用数据/清单衡量进度。",
+          stress:"压力大时可能对自己/他人更苛刻。给计划留‘弹性格’，允许意外发生也不等于失败。"
+        },
+        "ESFJ": { label:"关系协作型", keywords:["合群","照顾感受","稳定社交"],
+          desc:"你很会照顾关系与团队氛围，也擅长在互动中找到动力。",
+          study:"更适合：和同学互相监督、共同打卡；你在“有人一起”时更容易坚持。",
+          stress:"压力大时容易在意评价。提醒自己：‘我不是来取悦所有人的，我是在成长。’"
+        },
+        "ISTP": { label:"动手解决型", keywords:["冷静","实操","效率"],
+          desc:"你擅长在真实问题中找到解决方案，喜欢直接、有效的方式。",
+          study:"更适合：做题/实验/搭模型；把理论变成可操作的小步骤。",
+          stress:"压力大时不想说太多。可以用运动/整理/动手做小东西来降压，再回来处理问题。"
+        },
+        "ISFP": { label:"审美感受型", keywords:["感受力","审美","慢热"],
+          desc:"你对细微感受很敏锐，也很在意舒服与真实。你喜欢按自己的节奏来。",
+          study:"更适合：安静环境+沉浸学习；用图片/颜色/手账式笔记提升投入感。",
+          stress:"压力大时容易被环境影响。给自己一个‘安静角落’，哪怕只有10分钟，也能回血。"
+        },
+        "ESTP": { label:"行动体验型", keywords:["敢冲","现场感","适应快"],
+          desc:"你喜欢真实体验与快速反馈，越实战越来劲。你很会在变化里找机会。",
+          study:"更适合：刷题+复盘、实践项目、竞赛；把学习做成挑战关卡。",
+          stress:"压力大时容易冲动。给自己一个‘暂停键’：先喝水/走一圈，再决定下一步。"
+        },
+        "ESFP": { label:"快乐感染型", keywords:["活力","人际","体验"],
+          desc:"你热情、可爱，擅长带动气氛。你在积极互动里更容易变好。",
+          study:"更适合：互动式学习/讲题/做展示；把知识变成你能分享的内容。",
+          stress:"压力大时可能用热闹掩盖疲惫。记得也要给自己一点安静时间，恢复后你会更亮。"
+        }
+      };
+
+      // 若出现 X（平衡）导致类型不是16型之一：给一个中性fallback
+      var fallbackAdvice = {
+        label:"平衡探索型",
+        keywords:["可切换","适应力","多面性"],
+        desc:"你在某些维度比较均衡，说明你有很好的适应与切换能力。",
+        study:"更适合：根据任务灵活选方法——需要稳定就用计划，需要创意就留空间。",
+        stress:"压力大时可以先找回节奏：睡眠、饮食、运动与‘最小一步’，都能帮你稳住。"
+      };
+
+      // ====== DOM ======
+      function $(id){ return document.getElementById(id); }
+
+      var viewStart = $("viewStart");
+      var viewQuiz = $("viewQuiz");
+      var viewResult = $("viewResult");
+
+      var nicknameInput = $("nicknameInput");
+      var startBtn = $("startBtn");
+
+      var helloName = $("helloName");
+      var qIndex = $("qIndex");
+      var progressBar = $("progressBar");
+
+      var questionTitle = $("questionTitle");
+      var questionTip = $("questionTip");
+
+      var choiceA = $("choiceA");
+      var choiceB = $("choiceB");
+      var imgA = $("imgA");
+      var imgB = $("imgB");
+      var labelA = $("labelA");
+      var labelB = $("labelB");
+      var descA = $("descA");
+      var descB = $("descB");
+      var prevBtn = $("prevBtn");
+
+      var resultHello = $("resultHello");
+      var mbtiType = $("mbtiType");
+      var typeLabel = $("typeLabel");
+      var dimensionList = $("dimensionList");
+      var typeAdvice = $("typeAdvice");
+      var keywords = $("keywords");
+      var tipsList = $("tipsList");
+
+      var printBtn = $("printBtn");
+      var restartBtn = $("restartBtn");
+      var backHomeBtn = $("backHomeBtn");
+
+      // ====== state ======
+      var nickname = "";
+      var current = 0;
+      var answers = new Array(12);
+      var scores = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+
+      function show(which){
+        viewStart.className = (which === "start") ? "" : "hidden";
+        viewQuiz.className = (which === "quiz") ? "" : "hidden";
+        viewResult.className = (which === "result") ? "" : "hidden";
+      }
+
+      function resetAll(){
+        current = 0;
+        answers = new Array(12);
+        scores = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+        choiceA.className = choiceA.className.replace(" selected","").replace("selected","");
+        choiceB.className = choiceB.className.replace(" selected","").replace("selected","");
+      }
+
+      function recalcScores(){
+        scores = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+        for(var i=0;i<answers.length;i++){
+          var ab = answers[i];
+          if(!ab) continue;
+          var q = questions[i];
+          var letter = (ab === "A") ? q.scoreA : q.scoreB;
+          scores[letter] = (scores[letter] || 0) + 1;
+        }
+      }
+
+      function renderQuestion(){
+        var q = questions[current];
+
+        helloName.innerHTML = "你好，" + nickname;
+        qIndex.innerHTML = String(current + 1);
+
+        var pct = Math.round(((current + 1) / 12) * 100);
+        progressBar.style.width = pct + "%";
+
+        questionTitle.innerHTML = "第" + (current + 1) + "题｜" + q.title;
+        questionTip.innerHTML = q.tip;
+
+        imgA.src = q.imgA;
+        imgB.src = q.imgB;
+
+        labelA.innerHTML = q.labelA || "";
+        labelB.innerHTML = q.labelB || "";
+        descA.innerHTML = q.descA || "";
+        descB.innerHTML = q.descB || "";
+
+        // selected state
+        var aSel = answers[current] === "A";
+        var bSel = answers[current] === "B";
+        choiceA.className = choiceA.className.replace(" selected","").replace("selected","");
+        choiceB.className = choiceB.className.replace(" selected","").replace("selected","");
+        if(aSel) choiceA.className += " selected";
+        if(bSel) choiceB.className += " selected";
+
+        prevBtn.disabled = (current === 0);
+      }
+
+      function pick(ab){
+        answers[current] = ab;
+        recalcScores();
+
+        // quick visual
+        choiceA.className = choiceA.className.replace(" selected","").replace("selected","");
+        choiceB.className = choiceB.className.replace(" selected","").replace("selected","");
+        if(ab === "A") choiceA.className += " selected";
+        if(ab === "B") choiceB.className += " selected";
+
+        if(current < 11){
+          current += 1;
+          renderQuestion();
+        } else {
+          renderResult();
+          show("result");
+        }
+      }
+
+      function chooseLetter(a,b){
+        if(a>b) return "A";
+        if(b>a) return "B";
+        return "X";
+      }
+
+      function buildMBTI(){
+        var ei = chooseLetter(scores.E, scores.I);
+        var sn = chooseLetter(scores.S, scores.N);
+        var tf = chooseLetter(scores.T, scores.F);
+        var jp = chooseLetter(scores.J, scores.P);
+
+        var L1 = (ei==="X") ? "X" : (ei==="A" ? "E" : "I");
+        var L2 = (sn==="X") ? "X" : (sn==="A" ? "S" : "N");
+        var L3 = (tf==="X") ? "X" : (tf==="A" ? "T" : "F");
+        var L4 = (jp==="X") ? "X" : (jp==="A" ? "J" : "P");
+
+        return { type: L1+L2+L3+L4, ei:ei, sn:sn, tf:tf, jp:jp };
+      }
+
+      function hintText(pick, a, b){
+        if(pick==="X") return "你在这一维度比较均衡：两种方式你都能用得上。";
+        if(pick==="A") return "你略偏左侧（" + a + ":" + b + "），但右侧能力也很重要。";
+        return "你略偏右侧（" + a + ":" + b + "），但左侧能力也很重要。";
+      }
+
+      // 从维度偏好生成“更个性化”的3条建议（结合16型建议+四维度得分）
+      function buildTips(mb, advice){
+        var tips = [];
+
+        // 1) 压力策略（根据 T/F + advice.stress）
+        if(mb.tf === "A"){
+          tips.push("你偏理性应对压力：先把问题拆成一个“最小可完成步骤”，做完就给自己一个小奖励。");
+        }else if(mb.tf === "B"){
+          tips.push("你偏情绪与关系取向：先让感受被看见（写下来/画出来/说出来），再讨论解决办法会更顺。");
+        }else{
+          tips.push("你能在理性与感受间切换：先安抚情绪，再做一步分析，会更稳。");
+        }
+
+        // 2) 充电方式（E/I）
+        if(mb.ei === "A"){
+          tips.push("充电建议：安排一个轻松的互动（和朋友散步/聊10分钟/一起自习），你的能量会回得更快。");
+        }else if(mb.ei === "B"){
+          tips.push("充电建议：给自己留一段“安静缓冲区”（10分钟不输出），听歌/发呆/整理都可以。");
+        }else{
+          tips.push("充电建议：你比较均衡——可以根据当天状态选择独处或互动，不必强迫自己固定一种方式。");
+        }
+
+        // 3) 推进节奏（J/P）
+        if(mb.jp === "A"){
+          tips.push("节奏建议：用清单/时间块让自己安心，但给计划留一个“弹性格”，允许临时变化。");
+        }else if(mb.jp === "B"){
+          tips.push("节奏建议：先做60%框架再迭代，给灵感留空间；同时设一个结束点，避免越做越散。");
+        }else{
+          tips.push("节奏建议：用“轻计划”——先定方向和截止点，中间允许调整，你会更舒服。");
+        }
+
+        // 再把16型专属 stress 作为额外“温柔提醒”（不重复就加在第1条后）
+        // 这里把它融进第一条的后半句
+        tips[0] = tips[0] + " " + advice.stress;
+
+        return tips;
+      }
+
+      function renderResult(){
+        var mb = buildMBTI();
+        var type = mb.type;
+
+        resultHello.innerHTML = "你好，" + nickname + " 👋";
+        mbtiType.innerHTML = type;
+
+        // 维度解释
+        var dims = [
+          { title:"E ↔ I（能量来源）", left:"更常从互动/交流中充电", right:"更常从独处/安静中恢复", pick: mb.ei, a:scores.E, b:scores.I },
+          { title:"S ↔ N（信息偏好）", left:"更偏具体细节、现实可操作", right:"更偏抽象联想、愿景与可能性", pick: mb.sn, a:scores.S, b:scores.N },
+          { title:"T ↔ F（决策方式）", left:"更习惯理性分析、找规则与对策", right:"更在意感受与关系、先照顾情绪", pick: mb.tf, a:scores.T, b:scores.F },
+          { title:"J ↔ P（生活节奏）", left:"更喜欢计划与确定感", right:"更喜欢灵活与开放空间", pick: mb.jp, a:scores.J, b:scores.P }
+        ];
+
+        dimensionList.innerHTML = "";
+        for(var i=0;i<dims.length;i++){
+          var d = dims[i];
+          var div = document.createElement("div");
+          div.className = "line";
+          div.innerHTML =
+            '<div class="lineTop"><b>' + d.title + '</b><span class="score">得分 ' + d.a + ":" + d.b + '</span></div>' +
+            '<div class="lineMid"><span style="font-weight:900;">左：</span>' + d.left + '；<span style="font-weight:900;">右：</span>' + d.right + '</div>' +
+            '<div class="lineBot">' + hintText(d.pick, d.a, d.b) + '</div>';
+          dimensionList.appendChild(div);
+        }
+
+        // 16型专属建议（如果出现 X，使用 fallback）
+        var advice = personalityAdvice[type] || fallbackAdvice;
+
+        typeLabel.innerHTML = "类型标签：" + advice.label;
+
+        // 专属解读区
+        typeAdvice.innerHTML =
+          "<b>" + advice.label + "</b><br><br>" +
+          advice.desc + "<br><br>" +
+          "<b>更适合的学习方式：</b>" + advice.study + "<br><br>" +
+          "<b>压力来时的温柔提醒：</b>" + advice.stress;
+
+        // keywords pills
+        keywords.innerHTML = "";
+        for(var k=0;k<advice.keywords.length;k++){
+          var p = document.createElement("span");
+          p.className = "pill";
+          p.innerHTML = advice.keywords[k];
+          keywords.appendChild(p);
+        }
+
+        // 3条建议（结合维度偏好 + 16型提醒）
+        var tips = buildTips(mb, advice);
+        tipsList.innerHTML = "";
+        for(var t=0;t<3;t++){
+          var li = document.createElement("li");
+          li.innerHTML = tips[t];
+          tipsList.appendChild(li);
+        }
+      }
+
+      // ====== events ======
+      startBtn.onclick = function(){
+        nickname = (nicknameInput.value || "").replace(/^\s+|\s+$/g, "");
+        if(!nickname) nickname = "同学";
+        resetAll();
+        show("quiz");
+        renderQuestion();
+      };
+
+      choiceA.onclick = function(){ pick("A"); };
+      choiceB.onclick = function(){ pick("B"); };
+
+      prevBtn.onclick = function(){
+        if(current === 0) return;
+        current -= 1;
+        renderQuestion();
+      };
+
+      restartBtn.onclick = function(){
+        resetAll();
+        show("quiz");
+        renderQuestion();
+      };
+
+      backHomeBtn.onclick = function(){
+        show("start");
+      };
+
+      printBtn.onclick = function(){
+        try{
+          if(typeof window.print === "function"){
+            window.print();
+          }else{
+            alert("当前浏览器不支持一键打印。你可以使用：分享 → 打印 / 另存为PDF。");
+          }
+        }catch(e){
+          alert("如果没有弹出打印，请使用：分享 → 打印 / 另存为PDF。");
+        }
+      };
+
+      // 默认显示 start
+      show("start");
+    })();
+  </script>
+</body>
+</html>
